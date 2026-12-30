@@ -136,7 +136,7 @@ class LivePageState extends State<LivePage> {
           decoration: BoxDecoration(
             image: DecorationImage(
               fit: BoxFit.fill,
-              image: Image.asset('assets/images/background.png').image,
+              image: Image.network('https://images.unsplash.com/photo-1557682250-33bd709cbe85?w=800').image,
             ),
           ),
         ),
@@ -147,7 +147,7 @@ class LivePageState extends State<LivePage> {
               'Live Audio Room',
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                color: Color(0xff1B1B1B),
+                color: Colors.white,
                 fontSize: 15,
                 fontWeight: FontWeight.w600,
               ),
@@ -159,7 +159,7 @@ class LivePageState extends State<LivePage> {
             'ID: ${widget.roomID}',
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
-              color: Color(0xff606060),
+              color: Colors.white,
               fontSize: 12,
               fontWeight: FontWeight.w500,
             ),
