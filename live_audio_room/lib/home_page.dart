@@ -57,6 +57,7 @@ class HomePage extends StatelessWidget {
                   'Live Audio Party 🎉',
                   style: TextStyle(fontSize: 16, color: Colors.white70),
                 ),
+                TextButton.icon(onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ProfilePage())), icon: const Icon(Icons.person, color: Colors.white), label: const Text('My Profile', style: TextStyle(color: Colors.white, fontSize: 18))),
                 const SizedBox(height: 40),
                 TextField(
                   controller: roomIDTextCtrl,
@@ -137,5 +138,42 @@ class HomePage extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+class ProfilePage extends StatelessWidget {
+  const ProfilePage({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Container(
+        decoration: const BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF7B1FA2), Color(0xFFE91E63)])),
+        child: SafeArea(child: SingleChildScrollView(child: Column(children: [
+          Align(alignment: Alignment.centerLeft, child: IconButton(icon: const Icon(Icons.arrow_back, color: Colors.white), onPressed: () => Navigator.pop(context))),
+          Container(padding: const EdgeInsets.all(4), decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.white), child: const CircleAvatar(radius: 55, backgroundColor: Colors.deepPurple, child: Icon(Icons.person, size: 60, color: Colors.white))),
+          const SizedBox(height: 12),
+          const Text('SF sawon', style: TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.bold)),
+          const Text('ID: 75790', style: TextStyle(color: Colors.white70, fontSize: 15)),
+          const SizedBox(height: 10),
+          OutlinedButton(onPressed: () {}, style: OutlinedButton.styleFrom(foregroundColor: Colors.white, side: const BorderSide(color: Colors.white)), child: const Text('Edit profile')),
+          const SizedBox(height: 20),
+          const Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+            Column(children: [Text('128', style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)), Text('Following', style: TextStyle(color: Colors.white70))]),
+            Column(children: [Text('2.4K', style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)), Text('Followers', style: TextStyle(color: Colors.white70))]),
+            Column(children: [Text('8.6K', style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)), Text('Likes', style: TextStyle(color: Colors.white70))]),
+          ]),
+          const SizedBox(height: 20),
+          Container(margin: const EdgeInsets.symmetric(horizontal: 16), padding: const EdgeInsets.all(8), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)), child: Column(children: [
+            _menu(Icons.account_balance_wallet, Colors.pink, 'My Wallet', 'Coins: 1,250'),
+            _menu(Icons.emoji_events, Colors.deepPurple, 'My Level', 'Lv. 12'),
+            _menu(Icons.people, Colors.blue, 'Friends', '36 friends'),
+            _menu(Icons.settings, Colors.grey, 'Settings', ''),
+          ])),
+          const SizedBox(height: 30),
+        ]))),
+      ),
+    );
+  }
+  Widget _menu(IconData icon, Color color, String title, String sub) {
+    return ListTile(leading: CircleAvatar(backgroundColor: color, child: Icon(icon, color: Colors.white)), title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold)), trailing: Row(mainAxisSize: MainAxisSize.min, children: [Text(sub, style: const TextStyle(color: Colors.grey)), const Icon(Icons.chevron_right, color: Colors.pink)]), onTap: () {});
   }
 }
