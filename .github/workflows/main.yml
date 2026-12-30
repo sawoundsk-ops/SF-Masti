@@ -17,8 +17,8 @@ jobs:
         working-directory: live_audio_room
         run: |
           flutter pub get
-          flutter build apk --release
+          flutter build apk --debug
       - uses: actions/upload-artifact@v4
         with:
           name: SF-Masti-APK
-          path: live_audio_room/build/app/outputs/flutter-apk/app-release.apk
+          path: live_audio_room/build/app/outputs/flutter-apk/app-debug.apk
