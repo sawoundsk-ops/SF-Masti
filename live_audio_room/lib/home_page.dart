@@ -141,7 +141,7 @@ class HomePage extends StatelessWidget {
   }
 }
 class ProfilePage extends StatelessWidget {
-  const ProfilePage({super.key});
+  const ProfilePage({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
     return Scaffold(
