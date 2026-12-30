@@ -1,160 +1,140 @@
-// Dart imports:
 import 'dart:math';
-
-// Flutter imports:
 import 'package:flutter/material.dart';
-
-// Package imports:
 import 'package:zego_uikit_prebuilt_live_audio_room/zego_uikit_prebuilt_live_audio_room.dart';
-
-// Project imports:
-import 'constants.dart';
 import 'live_page.dart';
 
 class HomePage extends StatelessWidget {
   HomePage({Key? key}) : super(key: key);
 
-  /// Users who use the same liveID can join the same live audio room.
   final roomIDTextCtrl =
       TextEditingController(text: Random().nextInt(10000).toString());
-  final layoutValueNotifier =
-      ValueNotifier<LayoutMode>(LayoutMode.defaultLayout);
 
   @override
   Widget build(BuildContext context) {
-    final buttonStyle = ElevatedButton.styleFrom(
-      fixedSize: const Size(180, 60),
-      foregroundColor: Colors.white,
-      backgroundColor: Colors.black.withOpacity(0.6),
-    );
-
     return Scaffold(
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text('User ID:$localUserID'),
-            const Text('Please test with two or more devices'),
-            Align(
-              alignment: Alignment.centerRight,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  const Text('Layout : '),
-                  switchDropList<LayoutMode>(
-                    layoutValueNotifier,
-                    [
-                      LayoutMode.defaultLayout,
-                      LayoutMode.full,
-                      LayoutMode.horizontal,
-                      LayoutMode.vertical,
-                      LayoutMode.hostTopCenter,
-                      LayoutMode.hostCenter,
-                      LayoutMode.fourPeoples,
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            colors: [Color(0xFF1A0533), Color(0xFF4A0E6B), Color(0xFF120024)],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+          ),
+        ),
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  width: 100,
+                  height: 100,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: const LinearGradient(
+                      colors: [Colors.pinkAccent, Colors.deepPurpleAccent],
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.pinkAccent.withOpacity(0.5),
+                        blurRadius: 30,
+                      ),
                     ],
-                    (LayoutMode layoutMode) {
-                      return Text(layoutMode.text);
-                    },
                   ),
-                ],
-              ),
+                  child: const Icon(Icons.mic, size: 55, color: Colors.white),
+                ),
+                const SizedBox(height: 20),
+                const Text(
+                  'SF Masti',
+                  style: TextStyle(
+                    fontSize: 42,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
+                const Text(
+                  'Live Audio Party 🎉',
+                  style: TextStyle(fontSize: 16, color: Colors.white70),
+                ),
+                const SizedBox(height: 40),
+                TextField(
+                  controller: roomIDTextCtrl,
+                  keyboardType: TextInputType.number,
+                  style: const TextStyle(color: Colors.white, fontSize: 18),
+                  textAlign: TextAlign.center,
+                  decoration: InputDecoration(
+                    labelText: 'Room ID',
+                    labelStyle: const TextStyle(color: Colors.white70),
+                    filled: true,
+                    fillColor: Colors.white.withOpacity(0.12),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      borderSide: BorderSide.none,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                SizedBox(
+                  width: double.infinity,
+                  height: 58,
+                  child: ElevatedButton.icon(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.pinkAccent,
+                      foregroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                    ),
+                    onPressed: () => join(context, true),
+                    icon: const Icon(Icons.play_arrow),
+                    label: const Text('Start Live',
+                        style: TextStyle(fontSize: 18)),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                SizedBox(
+                  width: double.infinity,
+                  height: 58,
+                  child: OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      side: const BorderSide(color: Colors.white54),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                    ),
+                    onPressed: () => join(context, false),
+                    icon: const Icon(Icons.headphones),
+                    label: const Text('Join Live',
+                        style: TextStyle(fontSize: 18)),
+                  ),
+                ),
+              ],
             ),
-            TextFormField(
-              controller: roomIDTextCtrl,
-              decoration: const InputDecoration(labelText: 'join a live by id'),
-            ),
-            const SizedBox(height: 20),
-            // click me to navigate to LivePage
-            ElevatedButton(
-              style: buttonStyle,
-              onPressed: () {
-                if (ZegoUIKitPrebuiltLiveAudioRoomController()
-                    .minimize
-                    .isMinimizing) {
-                  /// when the application is minimized (in a minimized state),
-                  /// disable button clicks to prevent multiple PrebuiltAudioRoom components from being created.
-                  ZegoUIKitPrebuiltLiveAudioRoomController().minimize.restore(
-                        context,
-                        withSafeArea: true,
-                      );
-                }
-
-                jumpToLivePage(
-                  context,
-                  roomID: roomIDTextCtrl.text.trim(),
-                  isHost: true,
-                );
-              },
-              child: const Text('Start a live'),
-            ),
-            const SizedBox(height: 20),
-            // click me to navigate to LivePage
-            ElevatedButton(
-              style: buttonStyle,
-              onPressed: () {
-                if (ZegoUIKitPrebuiltLiveAudioRoomController()
-                    .minimize
-                    .isMinimizing) {
-                  /// when the application is minimized (in a minimized state),
-                  /// disable button clicks to prevent multiple PrebuiltAudioRoom components from being created.
-                  ZegoUIKitPrebuiltLiveAudioRoomController().minimize.restore(
-                        context,
-                        withSafeArea: true,
-                      );
-                }
-
-                jumpToLivePage(
-                  context,
-                  roomID: roomIDTextCtrl.text.trim(),
-                  isHost: false,
-                );
-              },
-              child: const Text('Watch a live'),
-            ),
-          ],
+          ),
         ),
       ),
     );
   }
 
-  void jumpToLivePage(context, {required String roomID, required bool isHost}) {
+  void join(BuildContext context, bool isHost) {
+    if (ZegoUIKitPrebuiltLiveAudioRoomController()
+        .minimize
+        .isMinimizing) {
+      ZegoUIKitPrebuiltLiveAudioRoomController()
+          .minimize
+          .restore(context, withSafeArea: true);
+      return;
+    }
     Navigator.push(
       context,
       MaterialPageRoute(
         builder: (context) => LivePage(
-          roomID: roomID,
+          roomID: roomIDTextCtrl.text.trim(),
           isHost: isHost,
-          layoutMode: layoutValueNotifier.value,
+          layoutMode: LayoutMode.defaultLayout,
         ),
       ),
-    );
-  }
-
-  Widget switchDropList<T>(
-    ValueNotifier<T> notifier,
-    List<T> itemValues,
-    Widget Function(T value) widgetBuilder,
-  ) {
-    return ValueListenableBuilder<T>(
-      valueListenable: notifier,
-      builder: (context, value, _) {
-        return DropdownButton<T>(
-          value: value,
-          icon: const Icon(Icons.keyboard_arrow_down),
-          items: itemValues.map((T itemValue) {
-            return DropdownMenuItem(
-              value: itemValue,
-              child: widgetBuilder(itemValue),
-            );
-          }).toList(),
-          onChanged: (T? newValue) {
-            if (newValue != null) {
-              notifier.value = newValue;
-            }
-          },
-        );
-      },
     );
   }
 }
