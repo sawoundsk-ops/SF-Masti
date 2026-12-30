@@ -11,7 +11,7 @@ class MainActivity: FlutterActivity() {
         super.onCreate(savedInstanceState)
 
         // In pages where audio and video need to be kept active, start foreground services.
-        startForegroundNotificationService()
+        
     }
 
     // start foreground services.
