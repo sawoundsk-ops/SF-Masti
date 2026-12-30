@@ -17,7 +17,7 @@ jobs:
         working-directory: live_audio_room
         run: |
           flutter pub get
-          flutter build apk --release --no-shrink --split-per-abi --target-platform android-arm64`
+          flutter build apk --release --no-shrink --split-per-abi --target-platform android-arm64
       - uses: actions/upload-artifact@v4
         with:
           name: SF-Masti-APK
